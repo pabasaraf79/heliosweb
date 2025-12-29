@@ -1,0 +1,26 @@
+{
+  "name": "Helios Pro Camera",
+  "short_name": "Helios",
+  "description": "Professional cinema camera app for Android with RAW video recording, LOG profiles, and film emulation",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#FF9500",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["photography", "video", "entertainment"],
+  "lang": "en",
+  "dir": "ltr"
+}
