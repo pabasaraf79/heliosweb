@@ -71,7 +71,7 @@ export function DownloadMenu() {
                                 {/* Windows */}
                                 <div className="flex-1 relative group">
                                     <button
-                                        onClick={() => handleDownload('/HeliosStudios-1.0.0-Setup copy.exe')}
+                                        onClick={() => handleDownload('/HeliosStudios-1.0.0-Setup.exe')}
                                         className="w-full px-6 py-4 text-center text-white hover:bg-white/10 transition-colors duration-200 flex flex-col items-center gap-2 border-r border-white/10"
                                     >
                                         <img
