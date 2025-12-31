@@ -39,6 +39,9 @@ export function Footer() {
                             <Link href="/tutorial" className="text-[#666666] hover:text-[#FF9500] transition-colors duration-300">
                                 Tutorials
                             </Link>
+                            <Link href="/privacy" className="text-[#666666] hover:text-[#FF9500] transition-colors duration-300">
+                                Privacy
+                            </Link>
                             <button
                                 onClick={() => setIsSupportModalOpen(true)}
                                 className="text-[#666666] hover:text-[#FF9500] transition-colors duration-300"
