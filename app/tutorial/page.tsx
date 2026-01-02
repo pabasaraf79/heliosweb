@@ -9,7 +9,7 @@ export default function TutorialPage() {
         <div className="min-h-screen bg-[#050505] relative overflow-hidden">
             {/* Film grain texture overlay */}
             <div
-                className="absolute inset-0 opacity-[0.03] pointer-events-none"
+                className="absolute inset-0 opacity-[0.05] pointer-events-none"
                 style={{
                     backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'3.5\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")',
                 }}
@@ -60,7 +60,7 @@ export default function TutorialPage() {
                         <div className="relative w-full pb-[56.25%] bg-[#0E0E0E] rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
                             <iframe
                                 className="absolute inset-0 w-full h-full"
-                                src="https://www.youtube.com/embed/0x-WUKT5hUo"
+                                src="https://www.youtube.com/embed/BnIgn769Poo"
                                 title="Helios Tutorial"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowFullScreen
