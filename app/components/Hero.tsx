@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { Download } from 'lucide-react';
 import { DownloadMenu } from './DownloadMenu';
 import { useState, useEffect, useRef } from 'react';
+import { getCloudinaryUrl } from '../lib/cloudinary';
 
 export function Hero() {
   const [scrollY, setScrollY] = useState(0);
@@ -63,6 +64,10 @@ export function Hero() {
     }
   }, [currentFrame, totalFrames]);
 
+  useEffect(() => {
+    console.log('Video URL:', getCloudinaryUrl('jesse_james.mp4', 'video'));
+  }, []);
+
   // Calculate effects based on scroll and frame progress
   // Frame progress reduces effects (clearer as video advances)
   // Scroll progress increases effects (darker as page scrolls)
@@ -95,7 +100,7 @@ export function Hero() {
             playsInline
             preload="auto"
           >
-            <source src="/jesse james.mp4" type="video/mp4" />
+            <source src={getCloudinaryUrl('jesse_james.mp4', 'video')} type="video/mp4" />
           </video>
           {/* Film grain noise overlay */}
           <div
@@ -236,10 +241,15 @@ export function Hero() {
               transition={{ duration: 0.8 }}
               className="flex flex-col sm:flex-row gap-4 justify-center items-center relative"
             >
-              <button className="group relative bg-[#FF9500] hover:bg-[#FF9500]/90 text-[#050505] px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-[#FF9500]/50 flex items-center gap-2 min-w-[240px] justify-center font-medium">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.helioscam.app&pcampaignid=web_share"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative bg-[#FF9500] hover:bg-[#FF9500]/90 text-[#050505] px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-[#FF9500]/50 flex items-center gap-2 min-w-[240px] justify-center font-medium"
+              >
                 <Download className="w-5 h-5" />
                 <span>Download for Android</span>
-              </button>
+              </a>
 
               <DownloadMenu />
             </motion.div>
