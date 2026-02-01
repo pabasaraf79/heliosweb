@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { Download } from 'lucide-react';
 import { DownloadMenu } from './DownloadMenu';
 import { useState, useEffect, useRef } from 'react';
-import { getCloudinaryUrl } from '../lib/cloudinary';
 
 export function Hero() {
   const [scrollY, setScrollY] = useState(0);
@@ -64,9 +63,7 @@ export function Hero() {
     }
   }, [currentFrame, totalFrames]);
 
-  useEffect(() => {
-    console.log('Video URL:', getCloudinaryUrl('jesse_james.mp4', 'video'));
-  }, []);
+
 
   // Calculate effects based on scroll and frame progress
   // Frame progress reduces effects (clearer as video advances)
@@ -100,7 +97,7 @@ export function Hero() {
             playsInline
             preload="auto"
           >
-            <source src={getCloudinaryUrl('jesse_james.mp4', 'video')} type="video/mp4" />
+            <source src="/jesse james.mp4" type="video/mp4" />
           </video>
           {/* Film grain noise overlay */}
           <div
