@@ -10,22 +10,35 @@ export function Hero() {
   const [currentFrame, setCurrentFrame] = useState(0);
   const totalFrames = 168;
 
-  // Track scroll position and calculate current frame
+  // Track scroll position
   useEffect(() => {
     const handleScroll = () => {
-      const scrolled = window.scrollY;
-      setScrollY(scrolled);
-      
-      // Complete frame sequence over the first 500px of scroll
-      const scrollRange = 500;
-      const progress = Math.min(1, scrolled / scrollRange);
-      const frameIndex = Math.floor(progress * (totalFrames - 1));
-      setCurrentFrame(frameIndex);
+      setScrollY(window.scrollY);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Update frame based on wheel events when at the top of the page
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
+      if (window.scrollY === 0) {
+        if (e.deltaY < 0) {
+          // Scrolling up (wheel up) - advance frames forward
+          e.preventDefault();
+          setCurrentFrame(prev => Math.min(totalFrames - 1, prev + 1));
+        } else if (e.deltaY > 0 && currentFrame > 0) {
+          // Scrolling down (wheel down) but frames not at start - rewind frames
+          e.preventDefault();
+          setCurrentFrame(prev => Math.max(0, prev - 1));
+        }
+      }
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    return () => window.removeEventListener('wheel', handleWheel);
+  }, [currentFrame]);
 
   // Preload all WebP frames in the background for instant responsiveness
   useEffect(() => {
