@@ -8,67 +8,35 @@ import { useState, useEffect, useRef } from 'react';
 export function Hero() {
   const [scrollY, setScrollY] = useState(0);
   const [currentFrame, setCurrentFrame] = useState(0);
-  const [totalFrames, setTotalFrames] = useState(0);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const frameRate = 30; // Assuming 30fps, adjust if different
+  const totalFrames = 168;
 
+  // Track scroll position and calculate current frame
   useEffect(() => {
     const handleScroll = () => {
-      setScrollY(window.scrollY);
+      const scrolled = window.scrollY;
+      setScrollY(scrolled);
+      
+      // Complete frame sequence over the first 500px of scroll
+      const scrollRange = 500;
+      const progress = Math.min(1, scrolled / scrollRange);
+      const frameIndex = Math.floor(progress * (totalFrames - 1));
+      setCurrentFrame(frameIndex);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Calculate total frames when video loads
+  // Preload all WebP frames in the background for instant responsiveness
   useEffect(() => {
-    const video = videoRef.current;
-    if (video) {
-      const handleLoadedMetadata = () => {
-        const frames = Math.floor(video.duration * frameRate);
-        setTotalFrames(frames);
-      };
-      video.addEventListener('loadedmetadata', handleLoadedMetadata);
-      return () => video.removeEventListener('loadedmetadata', handleLoadedMetadata);
+    for (let i = 0; i < totalFrames; i++) {
+      const img = new Image();
+      img.src = `/frames/frame_${String(i).padStart(3, '0')}.webp`;
     }
   }, []);
 
-  useEffect(() => {
-    const handleWheel = (e: WheelEvent) => {
-      // At top of page
-      if (window.scrollY === 0) {
-        if (e.deltaY < 0) {
-          // Scrolling up - advance video forward one frame
-          e.preventDefault();
-          setCurrentFrame(prev => Math.min(totalFrames - 1, prev + 1));
-        } else if (e.deltaY > 0 && currentFrame > 0) {
-          // Scrolling down but video not at first frame - rewind video
-          e.preventDefault();
-          setCurrentFrame(prev => Math.max(0, prev - 1));
-        }
-        // If currentFrame === 0 and scrolling down, allow normal scroll (don't prevent)
-      }
-    };
-
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    return () => window.removeEventListener('wheel', handleWheel);
-  }, [currentFrame, totalFrames]);
-
-  // Update video currentTime based on frame
-  useEffect(() => {
-    if (videoRef.current && totalFrames > 0) {
-      const timePerFrame = 1 / frameRate;
-      videoRef.current.currentTime = currentFrame * timePerFrame;
-    }
-  }, [currentFrame, totalFrames]);
-
-
-
   // Calculate effects based on scroll and frame progress
-  // Frame progress reduces effects (clearer as video advances)
-  // Scroll progress increases effects (darker as page scrolls)
-  const frameProgress = totalFrames > 0 ? currentFrame / totalFrames : 0;
+  const frameProgress = currentFrame / (totalFrames - 1);
   const scrollProgress = Math.min(1, scrollY / 300);
 
   // Combine: start at base values, reduce with frames, increase with scroll
@@ -85,20 +53,16 @@ export function Hero() {
     <>
       {/* Fixed Title Section - stays in place while content scrolls over */}
       <section className="fixed inset-0 min-h-screen flex items-start justify-center pt-[15vh] overflow-hidden z-0">
-        {/* Background Video with Overlay */}
+        {/* Background WebP Frame with Overlay */}
         <div className="absolute inset-0">
-          <video
-            ref={videoRef}
+          <img
+            src={`/frames/frame_${String(currentFrame).padStart(3, '0')}.webp`}
+            alt="Helios Cinema Background"
             className="absolute inset-0 w-full h-full object-cover"
             style={{
               filter: `blur(${blurAmount}px) brightness(${brightnessAmount})`,
             }}
-            muted
-            playsInline
-            preload="auto"
-          >
-            <source src="/jesse james.mp4" type="video/mp4" />
-          </video>
+          />
           {/* Film grain noise overlay */}
           <div
             className="absolute inset-0"

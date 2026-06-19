@@ -1,10 +1,6 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
 
 interface SectionProps {
     title: string;
@@ -13,27 +9,21 @@ interface SectionProps {
 }
 
 function Section({ title, children, defaultOpen = false }: SectionProps) {
-    const [isOpen, setIsOpen] = useState(defaultOpen);
-
     return (
-        <div className="border border-white/10 rounded-lg overflow-hidden mb-4">
-            <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="w-full flex items-center justify-between p-4 bg-[#0E0E0E] hover:bg-[#1A1A1A] transition-colors"
+        <details 
+            open={defaultOpen} 
+            className="group border border-white/10 rounded-lg overflow-hidden mb-4 [&_summary::-webkit-details-marker]:hidden [&_summary::marker]:hidden"
+        >
+            <summary 
+                className="w-full flex items-center justify-between p-4 bg-[#0E0E0E] hover:bg-[#1A1A1A] transition-colors cursor-pointer list-none"
             >
                 <h2 className="text-xl font-medium text-white">{title}</h2>
-                {isOpen ? (
-                    <ChevronDown className="w-5 h-5 text-[#FF9500]" />
-                ) : (
-                    <ChevronRight className="w-5 h-5 text-[#FF9500]" />
-                )}
-            </button>
-            {isOpen && (
-                <div className="p-6 bg-[#0A0A0A] prose prose-invert max-w-none">
-                    {children}
-                </div>
-            )}
-        </div>
+                <ChevronRight className="w-5 h-5 text-[#FF9500] transition-transform duration-300 group-open:rotate-90" />
+            </summary>
+            <div className="p-6 bg-[#0A0A0A] prose prose-invert max-w-none border-t border-white/10">
+                {children}
+            </div>
+        </details>
     );
 }
 
@@ -57,18 +47,14 @@ export default function DocsPage() {
             {/* Hero */}
             <section className="py-16 px-6 border-b border-white/10">
                 <div className="container mx-auto max-w-7xl">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                    >
+                    <div>
                         <h1 className="font-condensed text-[clamp(2rem,6vw,4rem)] leading-[1] tracking-tighter mb-4 text-white uppercase">
                             Documentation
                         </h1>
                         <p className="font-serif italic text-[#999999] text-lg max-w-3xl">
                             Complete guides for Helios Desktop Studio and HeliosCam mobile application
                         </p>
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 

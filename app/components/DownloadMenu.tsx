@@ -71,17 +71,17 @@ export function DownloadMenu() {
                                 {/* Windows */}
                                 <div className="flex-1 relative group">
                                     <button
-                                        onClick={() => handleDownload('/HeliosStudios-1.0.0-Setup.exe')}
+                                        onClick={() => handleDownload('/HeliosStudios-Windows-4.zip')}
                                         className="w-full px-6 py-4 text-center text-white hover:bg-white/10 transition-colors duration-200 flex flex-col items-center gap-2 border-r border-white/10"
                                     >
                                         <img
-                                            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAxMC41NkwxOC43NSA4Ljc1VjIzSDFWMTAuNTZ6TTAgMzcuNDRMMTguNzUgMzkuMjVWMjVIMXYxMi40NHpNMjEgOC40M0w0NyA2djE3SDIxVjguNDN6TTIxIDM5LjU3TDQ3IDQyVjI1SDIxdjE0LjU3eiIvPjwvc3ZnPg=="
+                                            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAxMC41NkwxOC43NSA4Ljc1VjIzHDFWMTAuNTZ6TTAgMzcuNDRMMTguNzUgMzkuMjVWMjVIMXYxMi40NHpNMjEgOC40M0w0NyA2djE3SDIxVjguNDN6TTIxIDM5LjU3TDQ3IDQyVjI1SDIxdjE0LjU3eiIvPjwvc3ZnPg=="
                                             alt="Windows"
                                             className="w-8 h-8"
                                         />
                                         <div>
                                             <div className="font-medium text-sm">Windows</div>
-                                            <div className="text-xs text-white/60">.exe</div>
+                                            <div className="text-xs text-white/60">.zip</div>
                                         </div>
                                     </button>
                                 </div>
