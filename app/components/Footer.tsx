@@ -39,6 +39,15 @@ export function Footer() {
                             <Link href="/tutorial" className="text-[#666666] hover:text-[#FF9500] transition-colors duration-300">
                                 Tutorials
                             </Link>
+                            <Link href="/raw-video-android" className="text-[#666666] hover:text-[#FF9500] transition-colors duration-300">
+                                RAW Video
+                            </Link>
+                            <Link href="/log-profiles-mobile" className="text-[#666666] hover:text-[#FF9500] transition-colors duration-300">
+                                LOG Profiles
+                            </Link>
+                            <Link href="/free-film-emulation" className="text-[#666666] hover:text-[#FF9500] transition-colors duration-300">
+                                Film Emulation
+                            </Link>
                             <Link href="/privacy" className="text-[#666666] hover:text-[#FF9500] transition-colors duration-300">
                                 Privacy
                             </Link>

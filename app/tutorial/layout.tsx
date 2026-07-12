@@ -13,6 +13,9 @@ export const metadata: Metadata = {
         'professional video recording guide',
         'film emulation tutorial',
     ],
+    alternates: {
+        canonical: '/tutorial',
+    },
     openGraph: {
         title: 'Helios Pro Camera Tutorials',
         description: 'Master mobile cinematography with Helios. Watch video tutorials on RAW recording, color grading, and professional filmmaking.',

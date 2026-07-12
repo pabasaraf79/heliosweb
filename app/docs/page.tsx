@@ -178,6 +178,9 @@ export default function DocsPage() {
                                 <li><strong className="text-white">DJI D-Log:</strong> For DJI drones and cameras</li>
                                 <li><strong className="text-white">Rec. 709:</strong> Standard video profile</li>
                             </ul>
+                            <Link href="/log-profiles-mobile" className="inline-block mb-6 font-mono text-xs text-[#FF9500] hover:underline">
+                                More on mobile LOG color profiles →
+                            </Link>
 
                             <h4 className="text-white font-medium mb-3">Creative LUTs (Look-Up Tables)</h4>
                             <p className="text-[#CCCCCC] mb-2">LUTs are color presets that instantly transform your video's look:</p>
@@ -315,6 +318,9 @@ export default function DocsPage() {
                                 <li>Browse and select your .cube file</li>
                                 <li>Adjust strength slider (0-100%)</li>
                             </ol>
+                            <Link href="/free-film-emulation" className="inline-block mt-4 font-mono text-xs text-[#FF9500] hover:underline">
+                                More on free film emulation for Android →
+                            </Link>
                         </Section>
 
                         <Section title="RAW Recording">
@@ -334,6 +340,9 @@ export default function DocsPage() {
                             <p className="text-[#999999] text-sm italic">
                                 ⚠️ RAW recording writes massive amounts of data. At high resolutions, 4K RAW can be 10+ GB per minute. Use fast internal storage.
                             </p>
+                            <Link href="/raw-video-android" className="inline-block mt-4 font-mono text-xs text-[#FF9500] hover:underline">
+                                More on RAW video capture for Android →
+                            </Link>
                         </Section>
 
                         <Section title="Video Scopes">

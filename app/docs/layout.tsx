@@ -14,6 +14,9 @@ export const metadata: Metadata = {
         'helios desktop studio',
         'helioscam guide',
     ],
+    alternates: {
+        canonical: '/docs',
+    },
     openGraph: {
         title: 'Helios Pro Camera Documentation',
         description: 'Complete guides for Helios Desktop Studio and HeliosCam mobile application. Master RAW video recording and professional color grading.',

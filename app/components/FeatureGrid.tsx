@@ -3,6 +3,7 @@
 import { motion, useTransform, useSpring, useMotionValue } from 'framer-motion';
 import { Layers, Palette, Activity } from 'lucide-react';
 import { useRef, useEffect } from 'react';
+import Link from 'next/link';
 
 // User's film grain demo image
 const grainImage = '/grain-demo.png';
@@ -171,6 +172,12 @@ function GrainHalationCard() {
                         <div>
                             <h3 className="text-white text-2xl mb-2 font-medium">{features[0].title}</h3>
                             <p className="font-serif text-[#CCCCCC] text-base italic">{features[0].description}</p>
+                            <Link
+                                href="/free-film-emulation"
+                                className="relative z-20 inline-block mt-2 font-mono text-xs text-[#FF9500] hover:underline"
+                            >
+                                Free film emulation on Android →
+                            </Link>
                         </div>
                     </div>
                     <div className="font-mono text-xs text-[#FF9500] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2">
@@ -258,6 +265,12 @@ export function FeatureGrid() {
                                     <div>
                                         <h3 className="text-white text-xl mb-1 font-medium">{features[1].title}</h3>
                                         <p className="font-serif text-[#CCCCCC] text-sm italic">{features[1].description}</p>
+                                        <Link
+                                            href="/log-profiles-mobile"
+                                            className="relative z-20 inline-block mt-2 font-mono text-xs text-[#FF9500] hover:underline"
+                                        >
+                                            Mobile LOG color profiles →
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
@@ -356,9 +369,12 @@ export function FeatureGrid() {
                                         <p className="font-serif text-[#CCCCCC] text-sm italic">{features[2].description}</p>
                                     </div>
                                 </div>
-                                <div className="font-mono text-xs text-[#FF9500] mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    → CALIBRATE EXPOSURE
-                                </div>
+                                <Link
+                                    href="/raw-video-android"
+                                    className="relative z-20 inline-block font-mono text-xs text-[#FF9500] mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:underline"
+                                >
+                                    RAW video capture on Android →
+                                </Link>
                             </div>
                         </div>
                     </motion.div>
