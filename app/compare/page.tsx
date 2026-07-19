@@ -96,19 +96,7 @@ export default function ComparePage() {
                 }}
             />
 
-            {/* Header */}
-            <header className="sticky top-0 z-50 bg-[#050505]/95 backdrop-blur-lg border-b border-white/10">
-                <div className="container mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
-                    <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-                        <Image src="/helios-logo.png" alt="Helios" width={24} height={24} className="w-6 h-6" />
-                        <span className="font-condensed text-xl text-white tracking-tight">HELIOS</span>
-                    </Link>
-                    <nav className="flex gap-6 font-mono text-sm">
-                        <Link href="/" className="text-[#999999] hover:text-white transition-colors font-mono">Home</Link>
-                        <span className="text-[#FF9500] font-mono">Compare</span>
-                    </nav>
-                </div>
-            </header>
+
 
             {/* Main Content */}
             <main className="container mx-auto max-w-6xl px-6 py-16 md:py-24 relative z-10">
