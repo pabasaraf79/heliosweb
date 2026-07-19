@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, Film, Sparkles, Sun } from 'lucide-react';
+import { Download, Film, Sparkles, Sun } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Footer } from '../components/Footer';
@@ -14,21 +14,7 @@ const filmStocks = [
 
 export default function FreeFilmEmulationPage() {
     return (
-        <div className="min-h-screen bg-[#050505]">
-            {/* Header */}
-            <header className="sticky top-0 z-50 bg-[#050505]/90 backdrop-blur-lg border-b border-white/10">
-                <div className="container mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
-                    <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-                        <Image src="/helios-logo.png" alt="Helios" width={24} height={24} className="w-6 h-6" />
-                        <span className="font-condensed text-xl text-white tracking-tight">HELIOS</span>
-                    </Link>
-                    <nav className="flex gap-6 font-mono text-sm">
-                        <Link href="/" className="text-[#999999] hover:text-white transition-colors flex items-center gap-1">
-                            <ArrowLeft className="w-3 h-3" /> Home
-                        </Link>
-                    </nav>
-                </div>
-            </header>
+        <div className="min-h-screen bg-[#050505] pt-20">
 
             {/* Hero */}
             <section className="py-16 px-6 border-b border-white/10">
