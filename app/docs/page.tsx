@@ -105,7 +105,7 @@ export default function DocsHubPage() {
                 </svg>
               </div>
               
-              <h2 className="text-2xl font-bold mb-3 text-white group-hover:text-transparent group-hover:bg-clip-text" style={{ backgroundImage: `linear-gradient(to right, #FFF, ${card.color})` }}>
+              <h2 className="text-2xl font-bold mb-3 text-white transition-colors group-hover:text-[#FF9500]">
                 {card.title}
               </h2>
               
