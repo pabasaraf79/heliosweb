@@ -3,6 +3,29 @@
 import { motion } from 'framer-motion';
 import { Download, FileDown } from 'lucide-react';
 
+const PRO_IDTS = [
+    {
+        name: 'DaVinci Wide Gamut Intermediate',
+        subtitle: 'AWG3 → DWG · DaVinci Intermediate log',
+        url: '/idt-luts/HeliosLog_to_DaVinciWG_Intermediate.cube',
+    },
+    {
+        name: 'ACEScct (AP1)',
+        subtitle: 'AWG3 → AP1 · quasi-log grading space',
+        url: '/idt-luts/HeliosLog_to_ACEScct_AP1.cube',
+    },
+    {
+        name: 'ACEScg (AP1, linear)',
+        subtitle: 'AWG3 → AP1 · scene-linear, extended range',
+        url: '/idt-luts/HeliosLog_to_ACEScg_AP1_linear.cube',
+    },
+    {
+        name: 'ACES2065-1 (AP0, linear)',
+        subtitle: 'AWG3 → AP0 · archival, extended range',
+        url: '/idt-luts/HeliosLog_to_ACES2065-1_AP0_linear.cube',
+    },
+];
+
 export function HeliosLogIDT() {
     const downloadUrl = '/helios log to rec709_1.2025-12-20-15-30-37-279.cube';
 
@@ -56,6 +79,45 @@ export function HeliosLogIDT() {
                             <span>Download IDT</span>
                         </a>
                     </motion.div>
+                </motion.div>
+
+                {/* Professional grading IDTs: DaVinci Wide Gamut / ACES */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.1 }}
+                    className="mt-16"
+                >
+                    <h3 className="font-condensed text-2xl tracking-tight text-white uppercase mb-2">
+                        Professional Grading <span className="text-[#FF2A2A]">IDTs</span>
+                    </h3>
+                    <p className="font-sans text-[#999999] text-sm leading-relaxed max-w-2xl mb-8">
+                        For scene-referred pipelines: take Helios Log (AWG3 primaries) directly into DaVinci Wide Gamut/Intermediate
+                        or ACES instead of round-tripping through Rec.709 first. Apply as the first node in your color pipeline.
+                    </p>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        {PRO_IDTS.map((idt) => (
+                            <div
+                                key={idt.url}
+                                className="bg-[#0E0E0E] border border-white/10 rounded-xl p-6 group hover:border-[#FF2A2A]/50 transition-colors duration-300"
+                            >
+                                <div className="w-12 h-12 bg-[#FF2A2A]/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-[#FF2A2A]/20 transition-colors duration-300">
+                                    <FileDown className="w-6 h-6 text-[#FF2A2A]" />
+                                </div>
+                                <h4 className="text-white font-medium mb-1">{idt.name}</h4>
+                                <p className="text-[#888888] font-mono text-xs mb-6">{idt.subtitle}</p>
+                                <a
+                                    href={idt.url}
+                                    download
+                                    className="inline-flex items-center gap-2 text-[#FF2A2A] hover:text-white text-sm font-medium transition-colors duration-300"
+                                >
+                                    <Download className="w-4 h-4" />
+                                    <span>Download .cube</span>
+                                </a>
+                            </div>
+                        ))}
+                    </div>
                 </motion.div>
             </div>
         </section>
