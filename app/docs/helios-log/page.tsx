@@ -298,7 +298,7 @@ export default function HeliosLogDocs() {
           </p>
           
           <div className="mt-8">
-            <Link 
+            <Link
               href="/helios log to rec709_1.2025-12-20-15-30-37-279.cube"
               className="inline-flex items-center px-4 py-2 bg-[#FF9500] hover:bg-[#FF9500]/90 text-black font-semibold rounded-lg text-sm transition-colors"
               download
@@ -306,9 +306,65 @@ export default function HeliosLogDocs() {
               Download Helios Log to Rec.709 IDT (.cube)
             </Link>
             <p className="text-xs text-white/40 mt-2">
-              65-point 3D LUT designed for converting Helios Log AWG3 footage directly to Rec.709 Gamma 2.4.
+              33-point 3D LUT designed for converting Helios Log AWG3 footage directly to Rec.709 Gamma 2.4.
             </p>
           </div>
+
+          <h3 className="text-lg font-semibold mb-3 text-white/90 mt-10">Professional Grading IDTs</h3>
+          <p className="text-sm text-white/60 leading-relaxed mb-4">
+            For scene-referred grading pipelines, these IDT LUTs take Helios Log (AWG3 primaries) directly
+            into DaVinci Wide Gamut/Intermediate or ACES, preserving the full captured color volume instead
+            of crushing to Rec.709 first. Apply as the first node in your color pipeline (Resolve: 3D LUT
+            node or clip Input LUT, before any grading). The two linear ACES targets output scene-referred
+            values above 1.0 in highlights by design — use a 32-bit float timeline.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="bg-[#0D0D0D] border border-white/[0.06] rounded-xl p-4">
+              <Link
+                href="/idt-luts/HeliosLog_to_DaVinciWG_Intermediate.cube"
+                className="inline-flex items-center px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg text-sm transition-colors"
+                download
+              >
+                Helios Log → DaVinci Wide Gamut Intermediate
+              </Link>
+              <p className="text-xs text-white/40 mt-2">AWG3 primaries → DWG primaries, LogC3 → DaVinci Intermediate log curve.</p>
+            </div>
+            <div className="bg-[#0D0D0D] border border-white/[0.06] rounded-xl p-4">
+              <Link
+                href="/idt-luts/HeliosLog_to_ACEScct_AP1.cube"
+                className="inline-flex items-center px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg text-sm transition-colors"
+                download
+              >
+                Helios Log → ACEScct (AP1)
+              </Link>
+              <p className="text-xs text-white/40 mt-2">Quasi-log AP1 encoding — the standard ACES grading working space.</p>
+            </div>
+            <div className="bg-[#0D0D0D] border border-white/[0.06] rounded-xl p-4">
+              <Link
+                href="/idt-luts/HeliosLog_to_ACEScg_AP1_linear.cube"
+                className="inline-flex items-center px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg text-sm transition-colors"
+                download
+              >
+                Helios Log → ACEScg (AP1, linear)
+              </Link>
+              <p className="text-xs text-white/40 mt-2">Scene-linear AP1 — for CG/compositing pipelines. Extended range (&gt;1.0).</p>
+            </div>
+            <div className="bg-[#0D0D0D] border border-white/[0.06] rounded-xl p-4">
+              <Link
+                href="/idt-luts/HeliosLog_to_ACES2065-1_AP0_linear.cube"
+                className="inline-flex items-center px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg text-sm transition-colors"
+                download
+              >
+                Helios Log → ACES2065-1 (AP0, linear)
+              </Link>
+              <p className="text-xs text-white/40 mt-2">Full archival ACES interchange space. Extended range (&gt;1.0).</p>
+            </div>
+          </div>
+          <p className="text-xs text-white/40 mt-4">
+            These IDTs assume Helios Log's documented AWG3 primaries (see above). For footage recorded via
+            direct video (not RAW burst), actual on-device color rendering may vary by phone until scene-referred
+            video capture ships — treat these as the best available generic transform, not a per-device profile.
+          </p>
         </section>
       </article>
     </div>
